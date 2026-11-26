@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سوبر ماركت </title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a5f">
+  <style>
+    body { font-family: sans-serif; background: #f2f4f7; margin: 0; padding: 16px; }
+    h1 { text-align: center; color: #1e3a5f; }
+    .products { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button { padding: 16px; font-size: 18px; border: none; border-radius: 10px;
+             background: #1e3a5f; color: white; }
+    .clear { background: #c0392b; width: 100%; margin-top: 12px; }
+    ul { background: white; border-radius: 10px; padding: 10px 20px; min-height: 40px; }
+    .total { text-align: center; font-size: 24px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>🛒 سوبر ماركت </h1>
+
+  <div class="products">
+    <button onclick="addItem('زيت', 52)">زيت 52</button>
+    <button onclick="addItem('سكر', 35)">سكر 35</button>
+    <button onclick="addItem('أرز', 30)">أرز 30</button>
+    <button onclick="addItem('شاي', 12)">شاي 12</button>
+  </div>
+
+  <ul id="cart"></ul>
+  <div class="total">الإجمالي: <span id="total">0</span> جنيه</div>
+  <button class="clear" onclick="clearCart()">مسح الفاتورة</button>
+
+  <script>
+    let cart = [];
+
+    function addItem(name, price) {
+      cart.push({ name: name, price: price });
+      render();
+    }
+
+    function clearCart() {
+      cart = [];
+      render();
+    }
+
+    function render() {
+      const list = document.getElementById('cart');
+      list.innerHTML = '';
+      let total = 0;
+      cart.forEach(function (item) {
+        const li = document.createElement('li');
+        li.textContent = item.name + ' - ' + item.price;
+        list.appendChild(li);
+        total += item.price;
+      });
+      document.getElementById('total').textContent = total;
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
